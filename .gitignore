@@ -1,0 +1,36 @@
+# Secrets and keys. Never commit these.
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+*.crt
+.env
+.env.*
+secrets/
+*secret*.yaml
+*.kubeconfig
+kubeconfig*
+
+# Wisecow runtime file (the script creates this FIFO in its working directory)
+response
+
+# Image tarballs from docker save or minikube image load
+*.tar
+*.tar.gz
+
+# Logs and script output
+*.log
+
+# Python (for the Problem Statement 2 scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and operating system files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
