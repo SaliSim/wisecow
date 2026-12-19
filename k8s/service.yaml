@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wisecow-service
+  labels:
+    app: wisecow
+spec:
+  type: ClusterIP # Internal only; traffic arrives through the Ingress
+  selector:
+    app: wisecow
+  ports:
+    - protocol: TCP
+      port: 4499
+      targetPort: 4499
