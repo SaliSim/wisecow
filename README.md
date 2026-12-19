@@ -41,6 +41,13 @@ wisecow/
 │   ├── deployment.yaml
 │   ├── service.yaml
 │   └── ingress.yaml
+├── scripts/
+│   ├── system-monitor/
+│   │   ├── system_health.sh
+│   │   └── README.md
+│   └── app-health-checker/
+│       ├── app_health_checker.py
+│       └── README.md
 ├── Dockerfile
 ├── wisecow.sh
 ├── README.md
@@ -190,6 +197,59 @@ The project has been validated through:
 - GitHub Actions workflow validation.
 - Successful CI/CD workflow execution, including image publishing and the Kind deployment smoke test.
 - Local Kubernetes and TLS testing.
+
+## Operational Utilities
+
+This repository also includes two lightweight utilities developed
+to demonstrate Bash and Python scripting for operational monitoring.
+
+### 1. Linux System Health Monitor
+
+Location: `scripts/system-monitor/`
+
+A Bash utility that monitors:
+
+- CPU utilization.
+- Memory utilization.
+- Root filesystem usage.
+- Total process count.
+- Top CPU-consuming processes.
+
+It supports configurable thresholds through environment variables
+and reports warnings when configured limits are reached.
+
+Run:
+
+\```bash
+cd scripts/system-monitor
+./system_health.sh
+\```
+
+See [System Monitor Documentation](scripts/system-monitor/README.md).
+
+### 2. Python Application Health Checker
+
+Location: `scripts/app-health-checker/`
+
+A Python utility that checks application availability through HTTP GET
+requests and reports whether an application is UP or DOWN.
+
+Features include:
+
+- HTTP response status evaluation.
+- Connection and HTTP error handling.
+- Request timeout handling.
+- Command-line URL input.
+- No external Python dependencies.
+
+Run:
+
+\```bash
+cd scripts/app-health-checker
+python3 app_health_checker.py http://localhost:4499
+\```
+
+See [Application Health Checker Documentation](scripts/app-health-checker/README.md).
 
 ## Cleanup
 
